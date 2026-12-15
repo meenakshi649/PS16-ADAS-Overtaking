@@ -1,0 +1,164 @@
+PS16 - ADAS HIGHWAY OVERTAKING
+TESTING AND PERFORMANCE EVALUATION REPORT
+Report Date: 2026-12-15
+
+
+=================================================================
+1. TESTING OVERVIEW
+=================================================================
+The project evaluates a simulated ADAS highway overtaking system.
+It examines vehicle detection, collision risk, driver warnings,
+occlusion, sensor failure and overtaking decisions.
+Total simulated scenarios: 100
+Six CSV datasets were generated from the simulation pipeline.
+Each dataset contains 100 scenario records.
+
+=================================================================
+2. DATASET VERIFICATION
+=================================================================
+Highway Scenarios: 100 records
+Detection Results: 100 records
+Risk Estimation: 100 records
+Driver Warnings: 100 records
+Occlusion and Sensor Failure: 100 records
+Overtaking Decisions: 100 records
+
+=================================================================
+3. SCENARIO DISTRIBUTION
+=================================================================
+
+Visibility Conditions
+  Low Light: 30
+  Fog: 26
+  Rain: 24
+  Normal: 20
+
+Traffic Density
+  Low: 37
+  Medium: 34
+  High: 29
+
+=================================================================
+4. SENSOR DETECTION EVALUATION
+=================================================================
+
+Detection Status
+  Reliable Detection: 57
+  Uncertain Detection: 43
+
+Mean Camera Confidence: 0.534
+Mean Radar Confidence: 0.854
+Mean Fused Confidence: 0.726
+
+=================================================================
+5. COLLISION RISK EVALUATION
+=================================================================
+
+Collision Risk Categories
+  LOW: 45
+  HIGH: 34
+  CRITICAL: 13
+  MODERATE: 8
+
+Average Time to Collision: 5.02 seconds
+
+=================================================================
+6. DRIVER WARNING EVALUATION
+=================================================================
+
+Driver Warnings
+  HIGH RISK: Reduce Speed | Low Light: 17
+  SAFE: Continue Monitoring | Fog Detected | Sensor Uncertainty: 13
+  SAFE: Continue Monitoring | Rain Detected: 10
+  SAFE: Continue Monitoring: 10
+  HIGH RISK: Reduce Speed | Rain Detected: 7
+  DANGER: Collision Risk Detected | Rain Detected: 6
+  SAFE: Continue Monitoring | Low Light: 6
+  HIGH RISK: Reduce Speed: 5
+  HIGH RISK: Reduce Speed | Fog Detected: 4
+  SAFE: Continue Monitoring | Low Light | Sensor Uncertainty: 4
+  CAUTION: Maintain Safe Distance: 3
+  DANGER: Collision Risk Detected | Fog Detected: 3
+  DANGER: Collision Risk Detected: 2
+  SAFE: Continue Monitoring | Fog Detected: 2
+  DANGER: Collision Risk Detected | Low Light: 2
+  CAUTION: Maintain Safe Distance | Fog Detected | Sensor Uncertainty: 2
+  CAUTION: Maintain Safe Distance | Low Light: 1
+  CAUTION: Maintain Safe Distance | Fog Detected: 1
+  CAUTION: Maintain Safe Distance | Rain Detected: 1
+  HIGH RISK: Reduce Speed | Fog Detected | Sensor Uncertainty: 1
+
+Driver Recommendations
+  Slow Down and Maintain Distance | Use Appropriate Headlights: 17
+  Maintain Safe Driving | Reduce Speed in Fog | Do Not Rely on ADAS Alone: 13
+  Maintain Safe Driving | Maintain Extra Distance: 10
+  Maintain Safe Driving: 10
+  Slow Down and Maintain Distance | Maintain Extra Distance: 7
+  Brake Immediately | Maintain Extra Distance: 6
+  Maintain Safe Driving | Use Appropriate Headlights: 6
+  Slow Down and Maintain Distance: 5
+  Slow Down and Maintain Distance | Reduce Speed in Fog: 4
+  Maintain Safe Driving | Use Appropriate Headlights | Do Not Rely on ADAS Alone: 4
+  Avoid Sudden Overtaking: 3
+  Brake Immediately | Reduce Speed in Fog: 3
+  Brake Immediately: 2
+  Maintain Safe Driving | Reduce Speed in Fog: 2
+  Brake Immediately | Use Appropriate Headlights: 2
+  Avoid Sudden Overtaking | Reduce Speed in Fog | Do Not Rely on ADAS Alone: 2
+  Avoid Sudden Overtaking | Use Appropriate Headlights: 1
+  Avoid Sudden Overtaking | Reduce Speed in Fog: 1
+  Avoid Sudden Overtaking | Maintain Extra Distance: 1
+  Slow Down and Maintain Distance | Reduce Speed in Fog | Do Not Rely on ADAS Alone: 1
+
+=================================================================
+7. OCCLUSION AND SENSOR FAILURE EVALUATION
+=================================================================
+
+Occlusion Levels
+  Partial: 29
+  Severe: 12
+
+Sensor Failure Conditions
+  Camera Failure: 11
+  Radar Failure: 4
+
+System Reliability
+  RELIABLE DETECTION: 38
+  UNCERTAIN DETECTION: 37
+  SENSOR FAILURE - DEGRADED MODE: 15
+  UNRELIABLE DETECTION: 10
+
+=================================================================
+8. OVERTAKING DECISION EVALUATION
+=================================================================
+
+Final Overtaking Decisions
+  ABORT / DO NOT OVERTAKE: 47
+  WAIT - SENSOR UNCERTAINTY: 42
+  WAIT - RESTRICTED VISIBILITY: 5
+  REDUCE SPEED: 3
+  OVERTAKE CONDITIONALLY: 2
+  WAIT - HEAVY TRAFFIC: 1
+
+=================================================================
+9. PERFORMANCE CHARTS
+=================================================================
+overtaking_decisions.png: Available
+collision_risk.png: Available
+sensor_detection.png: Available
+system_reliability.png: Available
+
+=================================================================
+10. TESTING CONCLUSION
+=================================================================
+The simulated ADAS pipeline successfully processed 100 highway scenarios.
+It generated vehicle detection results, collision risk estimates,
+driver warnings, sensor reliability assessments and overtaking decisions.
+The system applies conservative decision rules under critical risk,
+restricted visibility and uncertain sensor conditions.
+
+LIMITATIONS
+- All results are generated through software simulation.
+- No physical camera or radar hardware was tested.
+- The system is a prototype and is not certified for real-world driving.
+- Further validation with real-world highway data is required.
